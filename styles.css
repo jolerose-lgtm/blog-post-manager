@@ -96,3 +96,18 @@ button:hover {
   border-radius: 8px;
   border-left: 4px solid #222;
 }
+
+.content {
+  display: flex;
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+#posts {
+  flex: 2;
+}
+
+#comments {
+  flex: 1;
+}
