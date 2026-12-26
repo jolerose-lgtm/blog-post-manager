@@ -1,4 +1,4 @@
-import { getPosts } from "./api.js";
+import { getPosts, createPost } from "./api.js";
 
 async function loadPosts() {
   const posts = await
@@ -22,6 +22,10 @@ async function loadPosts() {
   card.appendChild(title)
   card.appendChild(body)
 
+  await createPost({
+    title: title,
+    body: body
+});
   postsContainer.appendChild(card);
   
 });
