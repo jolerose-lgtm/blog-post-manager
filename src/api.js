@@ -19,11 +19,27 @@ export async function createPost(post) {
    },
      body: JSON.stringify(post)
     } 
-    
+
     );
 
     if (!response.ok) {
         throw new Error("Failed to create post");
+    }
+
+    return await response.json();
+}
+
+export async function updatePost(id, post) {
+
+    const response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`,{
+    method: "PUT",
+    headers: {"Content-Type": "application/json" },
+   body: JSON.stringify(post)
+  }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to update post");
     }
 
     return await response.json();

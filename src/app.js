@@ -1,4 +1,4 @@
-import { getPosts, createPost } from "./api.js";
+import { getPosts, createPost, updatePost } from "./api.js";
 
 async function loadPosts() {
   const posts = await getPosts();
@@ -8,6 +8,7 @@ async function loadPosts() {
 
   const card = document.createElement("div");
   card.className = "card";
+  card.dataset.id = post.id;
 
   const title = document.createElement("h2")
 
@@ -75,10 +76,21 @@ console.log(newPost);
 
    const editButton = document.createElement("button");
   editButton.textContent = "Edit";
-  editButton.addEventListener("click", function() {
-    titleInput.value = heading.textContent;
-    bodyInput.value = paragraph.textContent;
-    card.remove();
+ editButton.addEventListener("click", async function() {
+
+  const updatedTitle = prompt("Enter new title:", heading.textContent);
+  const updatedBody = prompt("Enter new body:", paragraph.textContent);
+
+  if (updatedTitle && updatedBody) {
+
+  await updatePost(card.dataset.id, {
+  title: updatedTitle,
+  body: updatedBody
+  });
+
+ heading.textContent = updatedTitle;
+paragraph.textContent = updatedBody;
+  }
 
 });
 
