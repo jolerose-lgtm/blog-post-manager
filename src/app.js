@@ -1,24 +1,21 @@
 import { getPosts, createPost } from "./api.js";
 
 async function loadPosts() {
-  const posts = await
-  getPosts();
+  const posts = await getPosts();
 
   posts.forEach(function(post) {
-    const postsContainer =
-    document.querySelector("#posts");
+    const postsContainer = document.querySelector("#posts");
 
-  const card =
-  document.createElement("div");
+  const card = document.createElement("div");
   card.className = "card";
 
-  const title =
-  document.createElement("h2")
+  const title = document.createElement("h2")
 
-  const body = 
-  document.createElement("p")
+  const body = document.createElement("p")
+
   title.textContent = post.title;
   body.textContent = post.body;
+
   card.appendChild(title)
   card.appendChild(body)
 
@@ -44,6 +41,13 @@ form.addEventListener("submit", async function(event) {
 
   const title = titleInput.value;
   const body = bodyInput.value;
+
+  const newPost = await createPost({
+    title,
+    body
+});
+
+console.log(newPost);
 
   const card = document.createElement("div");
   card.className = "card";
