@@ -173,14 +173,26 @@ form.addEventListener("submit", async function(event) {
   const deleteButton = document.createElement("button");
   deleteButton.textContent = "Delete";
 
-  deleteButton.addEventListener("click", async function() {
+ deleteButton.addEventListener("click", async function() {
 
-  if (card.dataset.isNew === "true") {
-    card.remove();
-} else {
-    await deletePost(card.dataset.id);
-    card.remove();
-}
+  const confirmed = confirm("Are you sure you want to delete this post?");
+
+  if (confirmed) {
+
+    if (card.dataset.isNew === "true") {
+
+      card.remove();
+
+    } else {
+
+      await deletePost(card.dataset.id);
+
+      card.remove();
+
+    }
+
+  }
+
 });
 
   card.appendChild(deleteButton);
