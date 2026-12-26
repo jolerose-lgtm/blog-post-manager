@@ -64,18 +64,19 @@ form.addEventListener("submit", async function(event) {
   deleteButton.textContent = "Delete";
   deleteButton.addEventListener("click", function() {
     card.remove();
+
   });
   card.appendChild(deleteButton);
-});
-  const editButton = document.createElement("button");
+
+   const editButton = document.createElement("button");
   editButton.textContent = "Edit";
   editButton.addEventListener("click", function() {
-    titleInput.value = 
-    heading.textContent;
-    bodyInput.value = 
-    paragraph.textContent;
+    titleInput.value = heading.textContent;
+    bodyInput.value = paragraph.textContent;
     card.remove();
 
 });
 
 card.appendChild(editButton);
+
+});
