@@ -22,10 +22,7 @@ async function loadPosts() {
   card.appendChild(title)
   card.appendChild(body)
 
-  await createPost({
-    title: title,
-    body: body
-});
+  
   postsContainer.appendChild(card);
   
 });
