@@ -1,7 +1,14 @@
 import { getPosts, createPost, updatePost, deletePost } from "./api.js";
 
+const status = document.querySelector("#status");
+
 async function loadPosts() {
+
+  try {
+  status.textContent = "Loading posts...";
+
   const posts = await getPosts();
+  status.textContent = "";
 
   posts.forEach(function(post) {
     const postsContainer = document.querySelector("#posts");
@@ -26,6 +33,11 @@ async function loadPosts() {
 });
 
   console.log(posts)
+
+} catch (error) {
+  status.textContent = "Error loading posts.";
+  console.error(error);
+}
 
 }
 
