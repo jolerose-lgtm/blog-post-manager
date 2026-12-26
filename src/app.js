@@ -27,7 +27,50 @@ async function loadPosts() {
   card.appendChild(title)
   card.appendChild(body)
 
-  
+  const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete";
+
+deleteButton.addEventListener("click", async function() {
+
+  await deletePost(card.dataset.id);
+
+  card.remove();
+
+});
+
+
+const editButton = document.createElement("button");
+editButton.textContent = "Edit";
+
+editButton.addEventListener("click", async function() {
+
+  const updatedTitle = prompt("Enter new title:", title.textContent);
+  const updatedBody = prompt("Enter new body:", body.textContent);
+
+  if (updatedTitle && updatedBody) {
+
+    try {
+
+      await updatePost(card.dataset.id, {
+        title: updatedTitle,
+        body: updatedBody
+      });
+
+      title.textContent = updatedTitle;
+      body.textContent = updatedBody;
+
+    } catch(error) {
+      console.error(error);
+      alert("Could not update post");
+    }
+
+  }
+
+});
+
+
+card.appendChild(editButton);
+card.appendChild(deleteButton);
   postsContainer.appendChild(card);
   
 });
@@ -58,12 +101,14 @@ form.addEventListener("submit", async function(event) {
   const newPost = await createPost({
     title,
     body
-});
+  });
 
-console.log(newPost);
+  console.log(newPost);
 
   const card = document.createElement("div");
   card.className = "card";
+  card.dataset.id = null;
+  card.dataset.isNew = "true";
 
   const heading = document.createElement("h2");
   heading.textContent = title;
@@ -83,10 +128,12 @@ console.log(newPost);
 
   deleteButton.addEventListener("click", async function() {
 
-    await deletePost(card.dataset.id);
-
+  if (card.dataset.isNew === "true") {
     card.remove();
-
+} else {
+    await deletePost(card.dataset.id);
+    card.remove();
+}
 });
 
   card.appendChild(deleteButton);
@@ -101,10 +148,22 @@ console.log(newPost);
 
   if (updatedTitle && updatedBody) {
 
+if (card.dataset.isNew === "true") {
+
+  heading.textContent = updatedTitle;
+  paragraph.textContent = updatedBody;
+
+} else {
+
   await updatePost(card.dataset.id, {
-  title: updatedTitle,
-  body: updatedBody
+    title: updatedTitle,
+    body: updatedBody
   });
+
+  heading.textContent = updatedTitle;
+  paragraph.textContent = updatedBody;
+
+}
 
  heading.textContent = updatedTitle;
 paragraph.textContent = updatedBody;
