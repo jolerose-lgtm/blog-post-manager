@@ -1,4 +1,4 @@
-import { getPosts, createPost, updatePost } from "./api.js";
+import { getPosts, createPost, updatePost, deletePost } from "./api.js";
 
 async function loadPosts() {
   const posts = await getPosts();
@@ -68,14 +68,20 @@ console.log(newPost);
 
   const deleteButton = document.createElement("button");
   deleteButton.textContent = "Delete";
-  deleteButton.addEventListener("click", function() {
+
+  deleteButton.addEventListener("click", async function() {
+
+    await deletePost(card.dataset.id);
+
     card.remove();
 
-  });
+});
+
   card.appendChild(deleteButton);
 
    const editButton = document.createElement("button");
   editButton.textContent = "Edit";
+
  editButton.addEventListener("click", async function() {
 
   const updatedTitle = prompt("Enter new title:", heading.textContent);
@@ -90,7 +96,8 @@ console.log(newPost);
 
  heading.textContent = updatedTitle;
 paragraph.textContent = updatedBody;
-  }
+
+}
 
 });
 

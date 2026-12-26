@@ -44,3 +44,16 @@ export async function updatePost(id, post) {
 
     return await response.json();
 }
+
+export async function deletePost(id) {
+
+const response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`,{
+   method: "DELETE"
+}
+);
+
+if (!response.ok) {
+  throw new Error("Failed to delete post");
+}
+
+}
