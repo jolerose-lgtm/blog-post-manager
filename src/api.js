@@ -57,3 +57,16 @@ if (!response.ok) {
 }
 
 }
+
+export async function getComments(postId) {
+
+    const response = await fetch(
+        `https://jsonplaceholder.typicode.com/posts/${postId}/comments`
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch comments");
+    }
+
+    return await response.json();
+}

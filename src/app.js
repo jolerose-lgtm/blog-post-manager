@@ -1,4 +1,4 @@
-import { getPosts, createPost, updatePost, deletePost } from "./api.js";
+import { getPosts, createPost, updatePost, deletePost, getComments } from "./api.js";
 
 const status = document.querySelector("#status");
 
@@ -17,6 +17,50 @@ async function loadPosts() {
   card.className = "card";
   card.dataset.id = post.id;
 
+  card.style.cursor = "pointer";
+
+card.addEventListener("click", async function() {
+
+  console.log("Clicked post:", post.id);
+
+  const commentsContainer = document.querySelector("#comments");
+
+  commentsContainer.textContent = "Loading comments...";
+
+  try {
+
+    const comments = await getComments(post.id);
+    console.log(comments);
+
+    commentsContainer.innerHTML = "<h3>Comments</h3>";
+    commentsContainer.style.display = "block";
+
+   comments.forEach(function(comment) {
+
+  const commentCard = document.createElement("div");
+
+  commentCard.className = "comment";
+
+  commentCard.innerHTML = `
+    <p>${comment.body}</p>
+  `;
+
+  commentsContainer.appendChild(commentCard);
+
+  console.log("Added comment:", comment.body);
+
+});
+
+  } catch(error) {
+
+    commentsContainer.textContent = "Could not load comments.";
+    console.error(error);
+
+  }
+
+});
+
+
   const title = document.createElement("h2")
 
   const body = document.createElement("p")
@@ -27,14 +71,18 @@ async function loadPosts() {
   card.appendChild(title)
   card.appendChild(body)
 
+
   const deleteButton = document.createElement("button");
 deleteButton.textContent = "Delete";
 
 deleteButton.addEventListener("click", async function() {
 
-  await deletePost(card.dataset.id);
+  const confirmed = confirm("Are you sure you want to delete this post?");
 
-  card.remove();
+if (confirmed) {
+   await deletePost(card.dataset.id);
+   card.remove();
+}
 
 });
 
@@ -67,7 +115,6 @@ editButton.addEventListener("click", async function() {
   }
 
 });
-
 
 card.appendChild(editButton);
 card.appendChild(deleteButton);
